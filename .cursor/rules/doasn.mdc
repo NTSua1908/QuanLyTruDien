@@ -1,0 +1,142 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+🧭 Tên đề tài
+Xây dựng ứng dụng Web quản lý trụ điện và hệ thống dây điện tại Việt Nam sử dụng ReactJS, Laravel và PostgreSQL/PostGIS
+
+🎯 1. Mục tiêu đề tài
+Mục tiêu của đồ án là xây dựng một hệ thống WebGIS cho phép người dùng quản lý, theo dõi và tương tác trực quan với dữ liệu liên quan đến trụ điện và tuyến dây điện trên bản đồ Việt Nam. Hệ thống giúp hỗ trợ công tác quản lý cơ sở hạ tầng ngành điện lực, bao gồm các chức năng như thêm mới, chỉnh sửa, xóa, tìm kiếm và thống kê dữ liệu không gian.
+
+⚙️ 2. Công nghệ sử dụng
+Thành phần	Công nghệ	Vai trò
+Frontend	ReactJS + React Leaflet	Hiển thị bản đồ, giao diện tương tác
+Backend	Laravel (PHP)	Xử lý nghiệp vụ, tạo API RESTful
+Database	PostgreSQL + PostGIS	Lưu trữ dữ liệu không gian (tọa độ trụ, tuyến dây điện)
+Bản đồ nền	OpenStreetMap (OSM)	Cung cấp bản đồ nền mã nguồn mở
+Dữ liệu đầu vào	GeoJSON tuyến dây điện, trụ điện mô phỏng	Dữ liệu không gian đầu vào
+
+🧩 3. Chức năng chính của hệ thống
+3.1. Quản lý trụ điện (CRUD)
+Thêm trụ điện bằng cách click vào bản đồ, điền thông tin (tọa độ tự động lấy từ vị trí click).
+
+Hiển thị trụ điện dưới dạng Marker trên bản đồ.
+
+Sửa và xóa thông tin trụ điện thông qua giao diện quản lý.
+
+3.2. Quản lý tuyến dây điện
+Đọc dữ liệu GeoJSON tuyến dây điện (LineString).
+
+Hiển thị lên bản đồ dưới dạng Polyline.
+
+Tương tác hiển thị thông tin tuyến khi click vào đoạn dây.
+
+3.3. Tìm kiếm & lọc
+Tìm trụ điện theo tỉnh/thành.
+
+Tìm các trụ trong bán kính cụ thể từ vị trí người dùng (sử dụng ST_DWithin của PostGIS).
+
+3.4. Thống kê
+Thống kê số lượng trụ điện theo tỉnh, theo trạng thái.
+
+Thống kê chiều dài tuyến điện theo khu vực.
+
+Giao diện hiển thị biểu đồ đơn giản (dùng Chart.js hoặc tương tự).
+
+🌍 Tính năng bản đồ nổi bật
+Giao diện bản đồ tương tác thời gian thực với Leaflet.
+
+Click lên bản đồ để thêm trụ điện mới.
+
+Vẽ đường dây điện từ dữ liệu .geojson bằng React Leaflet.
+
+Hiển thị marker, polyline và popup chứa thông tin.
+
+📈 Ý nghĩa thực tiễn
+Hệ thống giúp số hóa dữ liệu hạ tầng điện lực, hỗ trợ quản lý hiệu quả hơn.
+
+Tăng cường khả năng giám sát từ xa, đánh giá hệ thống điện, hỗ trợ bảo trì theo vị trí.
+
+Là nền tảng để phát triển hệ thống giám sát thông minh trong ngành năng lượng.
+
+🚀 Hướng phát triển tương lai
+Phân quyền người dùng (Admin – Nhân viên kỹ thuật).
+
+Hỗ trợ thêm dữ liệu theo thời gian thực (ví dụ: trạm mất điện).
+
+Tích hợp cảnh báo sớm cho các sự cố đường dây.
+
+Mở rộng quản lý thêm các thành phần như trạm biến áp, hộ tiêu thụ.
+
+Xuất dữ liệu báo cáo thống kê dưới dạng Excel hoặc PDF.
+Hệ thống quản lý trụ điện và tuyến dây điện được xây dựng dựa trên cơ sở dữ liệu PostgreSQL, kết hợp với phần mở rộng PostGIS nhằm hỗ trợ xử lý dữ liệu không gian. Việc thiết kế cơ sở dữ liệu tập trung vào hai thực thể chính là trụ điện và tuyến dây điện, với các thuộc tính mô tả đầy đủ thông tin định danh, vị trí, trạng thái và mối liên hệ không gian giữa chúng.
+
+1. Bảng poles (trụ điện)
+Bảng poles lưu trữ thông tin các trụ điện trên toàn quốc. Mỗi bản ghi tương ứng với một trụ điện cụ thể, được định vị bằng tọa độ không gian (kinh độ, vĩ độ) sử dụng kiểu dữ liệu geometry(POINT, 4326). Các thuộc tính bao gồm:
+
+id: Khóa chính, kiểu SERIAL, tự tăng.
+
+name: Tên trụ điện, kiểu VARCHAR(100).
+
+code: Mã định danh duy nhất cho mỗi trụ, kiểu VARCHAR(50).
+
+province: Tỉnh hoặc thành phố nơi trụ điện được lắp đặt, kiểu VARCHAR(100).
+
+status: Trạng thái của trụ điện, ví dụ "hoạt động", "bảo trì", "hỏng", kiểu VARCHAR(50).
+
+location: Tọa độ không gian của trụ, kiểu GEOMETRY(POINT, 4326) – định dạng không gian chuẩn WGS84.
+
+created_at, updated_at: Thời gian tạo và cập nhật bản ghi, kiểu TIMESTAMP.
+
+2. Bảng power_lines (tuyến dây điện)
+Bảng power_lines lưu thông tin về các tuyến dây điện. Mỗi tuyến dây được biểu diễn bằng một chuỗi tọa độ không gian dạng LINESTRING, kết nối các trụ điện hoặc đi qua khu vực nhất định. Các thuộc tính bao gồm:
+
+id: Khóa chính, kiểu SERIAL, tự tăng.
+
+name: Tên tuyến dây điện, kiểu VARCHAR(100).
+
+voltage_level: Mức điện áp của tuyến, ví dụ: "22kV", "110kV", kiểu VARCHAR(50).
+
+start_pole_id, end_pole_id: ID của trụ điện bắt đầu và kết thúc tuyến dây, liên kết với bảng poles.
+
+geom: Dữ liệu không gian dạng đường, kiểu GEOMETRY(LINESTRING, 4326).
+
+length_km: Chiều dài của tuyến dây (tính bằng kilomet), kiểu DOUBLE PRECISION, có thể được tính tự động từ dữ liệu hình học bằng hàm ST_Length.
+
+created_at, updated_at: Thời gian tạo và cập nhật, kiểu TIMESTAMP.
+
+3. Bảng users (người dùng) (tùy chọn mở rộng)
+Để phục vụ việc phân quyền trong hệ thống (ví dụ: quản trị viên, kỹ thuật viên,...), bảng users có thể được tích hợp với các thuộc tính như sau:
+
+id: Khóa chính, kiểu SERIAL.
+
+name: Họ tên người dùng, kiểu VARCHAR(100).
+
+email: Địa chỉ email (duy nhất), kiểu VARCHAR(150).
+
+password: Mật khẩu đã được mã hóa, kiểu VARCHAR(255).
+
+role: Vai trò người dùng trong hệ thống, kiểu VARCHAR(50) với các giá trị như "admin", "staff", "viewer".
+
+created_at, updated_at: Thời gian tạo và cập nhật.
+
+Quan hệ giữa các bảng
+Một trụ điện có thể liên kết với nhiều tuyến dây điện (qua start_pole_id và end_pole_id).
+
+Một tuyến dây điện có thể kết nối nhiều trụ khác nhau theo chuỗi tọa độ không gian.
+
+Người dùng có thể chịu trách nhiệm thêm/sửa các trụ hoặc tuyến điện (nếu phân quyền nâng cao được áp dụng).
+
+📚 Kết luận
+Đồ án đã xây dựng thành công một hệ thống WebGIS ứng dụng trong lĩnh vực quản lý trụ điện và tuyến dây điện tại Việt Nam, sử dụng bộ công nghệ hiện đại gồm ReactJS, Laravel, và PostgreSQL/PostGIS. Hệ thống không chỉ đáp ứng các chức năng cơ bản về quản lý dữ liệu mà còn mang lại trải nghiệm trực quan, hiện đại thông qua bản đồ tương tác – là tiền đề tốt để triển khai thực tế trong các dự án quản lý cơ sở hạ tầng quy mô lớn.
+
+Hãy code chuyên nghiệp tạo ra các lớp dùng chung
+Hãy đọc kỹ code trước khi code, cần có sự đồng nhất về code và giao diện
+Khi thực hiện chức năng mới không làm hỏng chức năng cũ
+File đường dẫn tại E:\Thsi\GIS\CodeAndDoc\quanlytrudien\vnm33857grid.geojson
+Khi lập trình giao diện bạn hãy tự thiết kế giao diện linh hoạt sáng tạo sử dụng các thư viên như antd react icoin để có 1 giao diện đẹp
+Khi call api vui lòng dùng lớp api .js
+phần giao diện code ở ./fe
+phần api code ở ./backend
+
