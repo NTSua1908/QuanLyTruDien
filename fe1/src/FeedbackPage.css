@@ -1,0 +1,197 @@
+/* Feedback Page Styles */
+.feedback-page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.feedback-form-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.feedback-form-card .ant-card-body {
+  background: white;
+  border-radius: 8px;
+  margin: -12px;
+  padding: 24px;
+}
+
+.feedback-form-card h4 {
+  color: white;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.feedback-table-card {
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.feedback-table .ant-table-thead > tr > th {
+  background-color: #fafafa;
+  font-weight: 600;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.feedback-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.feedback-status-tag {
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.feedback-detail-modal .ant-modal-header {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 20px 24px;
+}
+
+.feedback-detail-modal .ant-modal-body {
+  padding: 24px;
+}
+
+.feedback-user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 16px;
+  background-color: #fafafa;
+  border-radius: 8px;
+  border-left: 4px solid #1890ff;
+}
+
+.feedback-content {
+  line-height: 1.8;
+  font-size: 14px;
+  color: #666;
+  background-color: #f9f9f9;
+  padding: 16px;
+  border-radius: 8px;
+  margin: 16px 0;
+}
+
+.feedback-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.feedback-image {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.feedback-image:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.feedback-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.feedback-stat-card {
+  text-align: center;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border-left: 4px solid #1890ff;
+}
+
+.feedback-stat-number {
+  font-size: 24px;
+  font-weight: bold;
+  color: #1890ff;
+  margin-bottom: 8px;
+}
+
+.feedback-stat-label {
+  color: #666;
+  font-size: 14px;
+}
+
+/* Upload area styling */
+.feedback-upload-area {
+  border: 2px dashed #d9d9d9;
+  border-radius: 8px;
+  background-color: #fafafa;
+  transition: all 0.3s ease;
+}
+
+.feedback-upload-area:hover {
+  border-color: #1890ff;
+  background-color: #f0f8ff;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .feedback-form-card {
+    margin: 0 -12px 24px -12px;
+    border-radius: 0;
+  }
+
+  .feedback-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .feedback-images {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .feedback-table {
+    font-size: 12px;
+  }
+}
+
+/* Animation for new feedback */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.feedback-new-item {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+/* Custom rate styling */
+.feedback-custom-rate .ant-rate-star {
+  font-size: 18px;
+  margin-right: 4px;
+}
+
+/* Empty state styling */
+.feedback-empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #999;
+}
+
+.feedback-empty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  color: #d9d9d9;
+}

@@ -7,6 +7,7 @@ use App\Http\Controllers\PoleController;
 use App\Http\Controllers\PowerLineController;
 use App\Http\Controllers\PathFindingController;
 use App\Http\Controllers\AuditLogController;
+use App\Http\Controllers\FeedbackController;
 
 /*
 |--------------------------------------------------------------------------
@@ -56,3 +57,11 @@ Route::get('/audit-logs/statistics', [AuditLogController::class, 'statistics']);
 Route::get('/audit-logs/pole/{poleId}', [AuditLogController::class, 'getPoleLogs']);
 Route::get('/audit-logs/{id}', [AuditLogController::class, 'show']);
 Route::get('/audit-logs/export', [AuditLogController::class, 'export']);
+
+// Feedback - Quản lý phản hồi
+Route::get('/feedback', [FeedbackController::class, 'index']);
+Route::post('/feedback', [FeedbackController::class, 'store']);
+Route::get('/feedback/{id}', [FeedbackController::class, 'show']);
+Route::put('/feedback/{id}/status', [FeedbackController::class, 'updateStatus']);
+Route::post('/feedback/upload-image', [FeedbackController::class, 'uploadImage']);
+Route::get('/feedback/statistics', [FeedbackController::class, 'statistics']);
